@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Genshin Hub Dashboard</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom Theme -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            hoyo: '#6c5ce7',
+            glass: 'rgba(255,255,255,0.1)'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-[#0f0c29] via-[#302b63] to-[#24243e] text-white">
+
+<!-- NAVBAR -->
+<div class="flex justify-between items-center px-10 py-6">
+  <h1 class="text-2xl font-bold">🌌 Genshin Hub</h1>
+
+  <button onclick="logout()"
+    class="bg-red-600 hover:bg-red-700 px-5 py-2 rounded-lg">
+    Logout
+  </button>
+</div>
+
+<!-- CONTENT -->
+<div class="max-w-6xl mx-auto px-6 space-y-10">
+
+  <!-- API KEY -->
+  <div class="bg-glass backdrop-blur-lg rounded-xl p-6 shadow-lg">
+    <h2 class="text-xl font-semibold mb-3">🔑 Your API Key</h2>
+
+    <div class="flex gap-3">
+      <input id="apikey" readonly
+        class="w-full bg-black/40 p-3 rounded-lg text-sm" />
+
+      <button onclick="copyKey()"
+        class="bg-hoyo hover:bg-indigo-600 px-5 rounded-lg">
+        Copy
+      </button>
+    </div>
+  </div>
+
+  <!-- API HEALTH -->
+  <div class="bg-glass backdrop-blur-lg rounded-xl p-6 shadow-lg">
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="text-xl font-semibold">⚡ API Health</h2>
+
+      <button onclick="checkHealth()"
+        class="bg-hoyo px-4 py-2 rounded-lg hover:bg-indigo-600">
+        Refresh
+      </button>
+    </div>
+
+    <div id="healthBox" class="space-y-2 text-sm opacity-90">
+      <p>Status: -</p>
+      <p>Response Time: -</p>
+      <p>Timestamp: -</p>
+      <p>Endpoint: <code>/api/health</code></p>
+    </div>
+  </div>
+
+  <!-- CHARACTER LIST -->
+<div class="bg-glass backdrop-blur-lg rounded-xl p-6 shadow-lg">
+  <h2 class="text-xl font-semibold mb-5">🎮 Characters</h2>
+
+  <div id="charList"
+    class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+  </div>
+</div>
+
+
+</div>
+
+<script src="js/dashboard.js"></script>
+
+<script>
+function logout() {
+  localStorage.clear();
+  location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Panel</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container">
+  <div class="nav">
+    <h2>Admin Panel</h2>
+    <button class="logout" onclick="logout()">Logout</button>
+  </div>
+  <div id="toast"></div>
+
+
+  <div class="card-item admin-form">
+    <h3>Add Character</h3>
+
+    <input id="name" placeholder="Name">
+    <input id="rarity" placeholder="Rarity (4 / 5)">
+    <input id="element" placeholder="Element (Pyro, Hydro, Cryo, Dendro, Geo, Elektro, Anemo)">
+    <input id="weapon" placeholder="Weapon">
+    <input id="region" placeholder="Region">
+    <input id="image" placeholder="Image URL">
+
+    <button onclick="create()">Create</button>
+  </div>
+
+  <h3 style="margin-top:30px">Characters</h3>
+  <div class="card-list" id="adminList"></div>
+  
+  <div id="health" class="health-card">
+  <div class="health-header">
+    <h3>API Health Status</h3>
+    <button onclick="loadHealth()" class="refresh-btn">⟳ Refresh</button>
+  </div>
+
+  <p id="health-status"></p>
+  <p><b>Endpoint:</b> <code>/api/health</code></p>
+  <p><b>Database:</b> <span id="health-db"></span></p>
+  <p><b>Response:</b> <span id="health-time"></span></p>
+  <p><b>Timestamp:</b> <span id="health-ts"></span></p>
+</div>
+
+
+
+</div>
+
+<script src="js/admin.js"></script>
+<script>
+function logout() {
+  localStorage.clear();
+  location.href = "index.html";
+}
+</script>
+</body>
+</html>
+
+<script src="js/admin.js"></script>
+<script>
+function logout() {
+  localStorage.clear();
+  location.href = "index.html";
+}
+</script>
+</body>
+</html>
+
